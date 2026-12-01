@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VibeTrading | Projects and people</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050814;--panel:#0b1126;--line:#1d2850;--text:#eef2ff;--mute:#93a0c8;--v:#8b5cf6;--b:#3b82f6;--c:#22d3ee;--g:#2df0a4;--a:#ffb224;
+--grad:linear-gradient(100deg,var(--v),var(--b) 55%,var(--c));--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--line) var(--bg)}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 600px at 82% -5%,rgba(139,92,246,.28),transparent 65%),radial-gradient(800px 560px at -5% 35%,rgba(34,211,238,.14),transparent 65%),radial-gradient(900px 700px at 60% 110%,rgba(59,130,246,.18),transparent 65%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(120,140,220,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,140,220,.07) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 80%)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;font-size:11px}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(5,8,20,.72);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:26px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.logo i{width:28px;height:28px;border-radius:3px;background:var(--grad);display:grid;place-items:center;font-style:normal;font-size:15px}
+.logo small{color:var(--mute);font-weight:400}
+nav{display:flex;gap:22px;margin-left:auto;color:var(--mute)}
+nav a:hover{color:var(--text)}
+.live{display:flex;align-items:center;gap:8px;color:var(--mute);white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 0 0 rgba(45,240,164,.7);animation:p 1.8s infinite}
+@keyframes p{70%{box-shadow:0 0 0 9px rgba(45,240,164,0)}100%{box-shadow:0 0 0 0 rgba(45,240,164,0)}}
+
+.hero{padding:72px 0 46px}
+h1{font-size:clamp(40px,6.4vw,86px);line-height:.98;letter-spacing:-.025em;font-weight:700}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sh 7s ease-in-out infinite alternate}
+@keyframes sh{to{background-position:100% 0}}
+.hero p{max-width:620px;color:var(--mute);font-size:18px;margin-top:22px}
+.acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.ways{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.ways span{border:1px solid var(--line);padding:8px 12px;color:var(--text)}
+
+.flag{display:grid;grid-template-columns:1.25fr 1fr;border:1px solid var(--line);background:var(--panel);position:relative;margin-bottom:76px}
+.corner::before,.corner::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--c);pointer-events:none;z-index:3}
+.corner::before{left:-1px;top:-1px;border-right:0;border-bottom:0}.corner::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+.shots{position:relative;min-height:380px;overflow:hidden}
+.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;transition:opacity 1s}
+.shots img.on{opacity:1}
+.flag .copy{padding:36px;display:flex;flex-direction:column;justify-content:center;gap:18px;border-left:1px solid var(--line)}
+.flag h2{font-size:44px;line-height:1}
+.flag p{color:var(--mute)}
+.facts{display:grid;gap:8px;font-family:var(--mono);font-size:12px}
+.facts span{display:flex;gap:10px}.facts span::before{content:"▸";color:var(--c)}
+.btn{display:inline-block;padding:13px 20px;border-radius:3px;background:var(--grad);font-weight:700;align-self:flex-start}
+.btn.ghost{background:none;border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.18)}
+
+.bar{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+h3{font-size:34px;letter-spacing:-.01em}
+.filters{display:flex;gap:0;border:1px solid var(--line);overflow-x:auto;max-width:100%}
+.filters button{background:none;border:0;border-right:1px solid var(--line);color:var(--mute);padding:11px 16px;cursor:pointer;font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;font-size:11px;white-space:nowrap}
+.filters button:last-child{border:0}
+.filters button.on{background:var(--grad);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding-bottom:70px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s;animation:in .5s both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.card:hover{transform:translateY(-5px);border-color:#4457a8;box-shadow:0 18px 44px rgba(40,60,160,.35)}
+.card:hover.corner::before,.card:hover.corner::after{border-color:var(--v)}
+.media{aspect-ratio:16/10;overflow:hidden;position:relative;border-bottom:1px solid var(--line);background:#000}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .8s,opacity .4s}
+.media video{opacity:0}
+.card.playing video{opacity:1}
+.card:hover .media img{transform:scale(1.05)}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:9px;flex:1}
+.meta{display:flex;justify-content:space-between;color:var(--mute);gap:10px}
+.st{display:flex;align-items:center;gap:7px;cursor:help}
+.st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.st.live{color:var(--g)}.st.lab{color:var(--c)}.st.arch{color:var(--a)}
+.card h4{font-size:23px;line-height:1.15}
+.card p{color:var(--mute);font-size:15px;flex:1}
+.go{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--c);margin-top:6px}
+.go:hover{color:#fff}
+
+.cta{border:1px solid var(--line);background:linear-gradient(120deg,rgba(139,92,246,.2),rgba(34,211,238,.08));padding:48px;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;position:relative}
+.cta p{color:var(--mute);margin-top:8px;max-width:520px}
+footer{padding:40px 0 50px;color:var(--mute);font-size:13px}
+@media(max-width:940px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.flag{grid-template-columns:1fr}.flag .copy{border-left:0;border-top:1px solid var(--line)}.shots{min-height:0;aspect-ratio:16/10}}
+@media(max-width:640px){.wrap{padding:0 16px}.grid{grid-template-columns:1fr}nav,.logo small{display:none}.live{margin-left:auto}.flag .copy,.cta{padding:24px}.hero{padding-top:44px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top"><i>V</i>vibetrading <small>/ projects</small></a>
+  <nav class="mono"><a href="#flagship">01 Flagship</a><a href="#work">02 Projects</a><a href="#contact">03 Community</a></nav>
+  <div class="live mono"><span class="dot"></span><span id="clock">--:--</span></div>
+</div></header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <h1>Come build<br><span>with us.</span></h1>
+    <p>We make trading tools, websites, games, films and music. We are looking for like-minded people to build with.</p>
+    <div class="acts"><a class="btn" href="mailto:vibe@vibeandgrind.site?subject=Hello%2C%20I%20build%20too">Say hello</a><a class="btn ghost" href="#work">See the projects</a></div>
+  </section>
+
+  <section class="flag corner" id="flagship">
+    <div class="shots" id="shots">
+      <img class="on" src="media/vibetrading.jpg" alt="VibeTrading home page">
+      <img src="media/vibetrading-practice.jpg" alt="VibeTrading practice screen">
+    </div>
+    <div class="copy">
+      <div class="mono st live" title="The website opens today. The product itself is labelled a prototype.">Flagship · Prototype online</div>
+      <h2>VibeTrading</h2>
+      <p>A trading copilot that shows what is happening now, what is scheduled next and the rules you set. Ask it in plain words.</p>
+      <div class="facts mono"><span>174 short lessons, free</span><span>10,000 virtual dollars to practise with</span><span>Live crypto prices</span><span>Facts and your own triggers, never buy or sell calls</span></div>
+      <a class="btn" href="https://vibetrading.site" target="_blank" rel="noopener">Open VibeTrading →</a>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="bar"><h3>Projects</h3><div class="filters" id="filters"></div></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="cta corner" id="contact">
+    <div><h3>Building something too?</h3><p>Show us what you are working on, or tell us what you would like to make together.</p>
+    <div class="ways mono"><span>Share your project</span><span>Swap ideas and feedback</span><span>Build something together</span></div></div>
+    <a class="btn" href="mailto:vibe@vibeandgrind.site?subject=Let%27s%20build">vibe@vibeandgrind.site</a>
+  </section>
+  <footer>Trading content is education and practice, not financial advice. Some films and images are AI generated.</footer>
+</main>
+
+<script>
+const S={live:['Online','Opens in your browser today.'],lab:['Studio','Made by us. Not a public web app.'],arch:['Archive','Built earlier. Its public link is offline, so a demo is on request.']};
+const P=[
+ // [title, category, status, image, clip, description, link, link label]
+ ['Faind','Products','live','faind','','Checks whether AI assistants name your business, and shows what to fix.','https://faind.tech','Visit faind.tech'],
+ ['Deseo','Websites','live','deseo','','Retreats in Cyprus: visitors build their own stay, with guides prepared in six languages.','https://deseoevents.store','Visit Deseo'],
+ ['Reelworks','Games','live','reelworks','','A catalogue of original casino games with 16 demos on play credits. Not yet certified. 18+.','https://reelworks.online','Visit Reelworks'],
+ ['Freestyler','AI & music','lab','freestyler','','An AI host that raps about the markets in real time and reacts to the chat.'],
+ ['Vibe & Grind','AI & music','live','vibeandgrind','','Our hip hop project for people who build: full songs, lyric videos and covers.','https://vibeandgrind.site','Hear the songs'],
+ ['Crypto Street','Films','live','cryptostreet','','A walk down a street where every stop is a coin, set to an original song.','https://youtu.be/O-T4zXgsahk','Watch on YouTube'],
+ ['Stop or Stay','Films','lab','cartoon','','An animated lyric film about the night you almost delete the whole project.'],
+ ['Cocktails & Smoke','Websites','live','cocktails','cocktails','A bar website demo where scrolling pours the drink.','https://clipacomagro-byte.github.io/sites/cocktails/','Scroll it'],
+ ['Open Blue','Websites','live','openblue','dive','A dive school demo where scrolling takes you down to a wreck at 30 metres.','https://clipacomagro-byte.github.io/sites/open-blue/','Scroll it'],
+ ['Mirror Finish','Websites','live','mirror','detailing','A detailing studio demo where scrolling washes the car to a shine.','https://clipacomagro-byte.github.io/sites/mirror-finish/','Scroll it'],
+ ['The White Terrace','Websites','live','terrace','wedding','A wedding venue demo where scrolling plays the whole day, dawn to night.','https://clipacomagro-byte.github.io/sites/white-terrace/','Scroll it'],
+ ['Dr Aurora','Products','live','aurora','aurora','Turns a blood test into plain language and a plan. A screening tool, not a diagnosis.','https://dr-aurora.onrender.com','Open the app'],
+ ['Kronos','Trading','arch','kronos','kronos','Short-term price forecasting that shows its own hit rate beside each forecast.'],
+ ['Risk Department','Trading','arch','risk','risk','A team of AI agents acting as a risk desk for brokers, shown on made-up accounts.'],
+ ['Orbitca','Products','arch','orbitca','orbitca','An AI marketing department that a company can run under its own brand.'],
+ ['Forge','Products','arch','forge','forge','An online shop studio where agents take a product from brief to storefront.'],
+ ['Touchline','Products','arch','touchline','touchline','Opponent reports and training plans for football clubs.']
+];
+const grid=document.getElementById('grid');
+const mail=t=>'mailto:vibe@vibeandgrind.site?subject='+encodeURIComponent(t+' demo');
+function draw(cat){
+  grid.innerHTML=P.filter(p=>cat==='All'||p[1]===cat).map((p,i)=>{
+    const [t,c,s,img,clip,d,url,label]=p;
+    return `<article class="card corner" style="animation-delay:${i*45}ms">
+      <a class="media" href="${url||mail(t)}" ${url?'target="_blank" rel="noopener"':''} aria-label="${t}"><img src="media/${img}.jpg" alt="${t}" loading="lazy">${clip?`<video src="media/clip-${clip}.mp4" muted loop playsinline preload="none"></video>`:''}</a>
+      <div class="body"><div class="meta mono"><span>${c}</span><span class="st ${s}" title="${S[s][1]}">${S[s][0]}</span></div>
+      <h4>${t}</h4><p>${d}</p><a class="go" href="${url||mail(t)}" ${url?'target="_blank" rel="noopener"':''}>${label||'Ask for a demo'} →</a></div></article>`}).join('');
+  grid.querySelectorAll('.card').forEach(card=>{const v=card.querySelector('video');if(!v)return;
+    card.onmouseenter=()=>{v.play().then(()=>card.classList.add('playing')).catch(()=>{})};
+    card.onmouseleave=()=>{card.classList.remove('playing');v.pause()}});
+}
+const cats=['All',...new Set(P.map(p=>p[1]))];
+const f=document.getElementById('filters');
+f.innerHTML=cats.map((c,i)=>`<button class="${i?'':'on'}">${c}</button>`).join('');
+f.onclick=e=>{if(e.target.tagName!=='BUTTON')return;f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));draw(e.target.textContent)};
+draw('All');
+let n=0;const shots=document.querySelectorAll('#shots img');setInterval(()=>{shots[n].classList.remove('on');n=(n+1)%shots.length;shots[n].classList.add('on')},4200);
+const tick=()=>document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-GB');tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
